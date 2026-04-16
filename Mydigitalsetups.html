@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Digital Setups</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0a0a0a;
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0; width: 100%;
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(15px);
+      padding: 20px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #00ffff, #ff00ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 45px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #00ffff;
+    }
+
+    .auth-buttons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .btn-auth {
+      padding: 10px 26px;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.4s;
+    }
+
+    .login-btn {
+      background: transparent;
+      border: 2px solid #00ffff;
+      color: #fff;
+    }
+
+    .signup-btn {
+      background: linear-gradient(135deg, #00ffff, #ff00ff);
+      color: #000;
+    }
+
+    .login-btn:hover, .signup-btn:hover {
+      transform: translateY(-4px) scale(1.05);
+    }
+
+    /* Hero Section (same as before) */
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 80px;
+      background: linear-gradient(135deg, #0a0a0a, #1a0033);
+    }
+
+    .hero-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 6%;
+      display: flex;
+      align-items: center;
+      gap: 80px;
+    }
+
+    .hero-text h1 {
+      font-size: 5rem;
+      line-height: 1.1;
+    }
+
+    .hero-text span {
+      background: linear-gradient(90deg, #00ffff, #ff00ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .cta-container {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .cta-btn {
+      padding: 16px 32px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.5s;
+      border: none;
+    }
+
+    .primary { background: linear-gradient(135deg, #00ffff, #ff00ff); color: #000; }
+    .whatsapp { background: #25D366; color: #fff; }
+
+    .cta-btn:hover {
+      transform: scale(1.1) rotate(3deg);
+    }
+
+    /* 3D Computer */
+    .computer-wrapper { perspective: 1800px; }
+    .computer {
+      width: 480px;
+      transform: rotateY(18deg) rotateX(12deg);
+      transition: transform 0.8s ease;
+    }
+    .computer:hover {
+      transform: rotateY(8deg) rotateX(6deg) scale(1.08);
+    }
+
+    .monitor-frame {
+      background: #111;
+      border: 28px solid #111;
+      border-radius: 20px 20px 8px 8px;
+      box-shadow: 0 40px 60px rgba(0, 255, 255, 0.3);
+    }
+
+    .monitor-screen {
+      background: #000;
+      height: 280px;
+      border-radius: 8px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      padding: 25px;
+    }
+
+    .screen-item {
+      background: rgba(0, 255, 255, 0.15);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    /* Other sections same as before */
+    .services-section, .process-section {
+      padding: 120px 6%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 3.2rem;
+      margin-bottom: 60px;
+      color: #00ffff;
+    }
+
+    .carousel {
+      display: flex;
+      gap: 30px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding: 20px 0;
+    }
+
+    .card {
+      min-width: 320px;
+      background: #1a1a1a;
+      border-radius: 20px;
+      padding: 10px;
+    }
+
+    .card:hover {
+      transform: perspective(1000px) rotateY(12deg) scale(1.05);
+    }
+
+    .card-inner {
+      background: #222;
+      padding: 30px;
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    .explore-btn {
+      background: #00ffff;
+      color: #000;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 700;
+      margin-top: 20px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .process-container {
+      display: flex;
+      justify-content: space-around;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .process-step {
+      background: #1a1a1a;
+      padding: 30px 25px;
+      border-radius: 20px;
+      width: 180px;
+      text-align: center;
+      font-size: 1.3rem;
+      box-shadow: 0 20px 40px rgba(0, 255, 255, 0.15);
+    }
+
+    .process-step:hover {
+      transform: translateY(-20px) rotate(8deg);
+    }
+
+    footer {
+      background: #000;
+      padding: 80px 6% 40px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 60px;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <nav class="navbar">
+    <div class="logo">My Digital Setups</div>
+    
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="about.html">About Us</a></li>   <!-- Yeh link about.html ko kholega -->
+      
+      <li><a href="#">Contact Us</a></li>
+    </ul>
+
+    <div class="auth-buttons">
+      <a href="#" class="btn-auth login-btn">Login</a>
+      <a href="#" class="btn-auth signup-btn">Sign Up</a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>Expert Digital <span>Setups</span></h1>
+        <p>Amazon • Flipkart • Meesho • eBay Account Management<br>Web Development • Growth Strategies</p>
+        <div class="cta-container">
+          <button class="cta-btn primary">Get Free Consultation</button>
+          <button class="cta-btn whatsapp">💬 WhatsApp Now</button>
+        </div>
+      </div>
+
+      <div class="computer-wrapper">
+        <div class="computer">
+          <div class="monitor-frame">
+            <div class="monitor-screen">
+              <div class="screen-item">🛒</div>
+              <div class="screen-item">🛍️</div>
+              <div class="screen-item">📦</div>
+              <div class="screen-item">📦</div>
+            </div>
+          </div>
+          <div class="monitor-base"></div>
+          <div class="monitor-stand"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services & Process Section (same as before) -->
+  <section class="services-section">
+    <h2 class="section-title">Our Marketplace Services</h2>
+    <div class="carousel">
+      <div class="card"><div class="card-inner"><h3>Amazon Account Management</h3><p>Listing, PPC, Inventory & Sales Growth</p><button class="explore-btn">Explore Now</button></div></div>
+      <div class="card"><div class="card-inner"><h3>Flipkart Account Management</h3><p>Catalog, Ads & Full Account Handling</p><button class="explore-btn">Explore Now</button></div></div>
+      <div class="card"><div class="card-inner"><h3>Meesho Account Management</h3><p>Reselling, Catalog & Daily Orders</p><button class="explore-btn">Explore Now</button></div></div>
+      <div class="card"><div class="card-inner"><h3>eBay Account Management</h3><p>International Selling & Optimization</p><button class="explore-btn">Explore Now</button></div></div>
+    </div>
+  </section>
+
+  <section class="process-section">
+    <h2 class="section-title">Our 6-Step Process</h2>
+    <div class="process-container">
+      <div class="process-step">1. Examine</div>
+      <div class="process-step">2. Marketplace</div>
+      <div class="process-step">3. Data Driven</div>
+      <div class="process-step">4. Implementation</div>
+      <div class="process-step">5. Visibility</div>
+      <div class="process-step">6. Reverse Feedback</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div><h3>My Digital Setups</h3><p>Jaipur, Rajasthan, India</p></div>
+      <div><h4>Services</h4><ul><li>Amazon Account Management</li><li>Flipkart Account Management</li><li>Meesho Account Management</li><li>eBay Account Management</li></ul></div>
+      <div><h4>Company</h4><ul><li>About Us</li><li>Careers</li><li>Contact</li></ul></div>
+      <div><h4>Contact</h4><p>+91 98765 43210</p><p>hello@mydigitalsetups.in</p></div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 My Digital Setups • All Rights Reserved
+    </div>
+  </footer>
+
+</body>
+</html>
